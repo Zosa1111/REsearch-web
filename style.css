@@ -1,0 +1,327 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-image:
+        linear-gradient(rgba(8, 8, 16, 0.48), rgba(8, 8, 16, 0.62)),
+        url("Dusk on the Gothic Campus.png");
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    padding: 20px 5%;
+    overflow-x: hidden;
+}
+
+/* NAVIGATION */
+
+.navbar {
+    width: 100%;
+    min-height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 28px;
+    position: relative;
+    z-index: 1;
+
+    background: rgba(18, 17, 29, 0.85);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 60px;
+
+    backdrop-filter: blur(15px);
+    margin-bottom: 80px;
+}
+
+.header-marquee {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    margin-right: 20px;
+    color: #ffffff;
+    font-size: clamp(16px, 2.4vw, 24px);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee-scroll var(--marquee-duration, 16s) linear infinite;
+    will-change: transform;
+}
+
+.marquee-group {
+    display: flex;
+    gap: 3rem;
+    flex: none;
+    padding-right: 3rem;
+}
+
+@keyframes marquee-scroll {
+    to { transform: translate3d(-50%, 0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+        animation: none;
+    }
+
+    .marquee-group:nth-child(2) {
+        display: none;
+    }
+}
+
+.nav-links {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    min-width: 210px;
+    padding: 8px;
+    background: rgba(18, 17, 29, 0.97);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 18px;
+    backdrop-filter: blur(15px);
+}
+
+.nav-links[hidden] {
+    display: none;
+}
+
+.nav-links a {
+    color: #a5a3b5;
+    text-decoration: none;
+    font-size: 19px;
+    transition: 0.3s ease;
+    padding: 12px 16px;
+    border-radius: 12px;
+}
+
+.nav-links a:hover {
+    color: #ffffff;
+    background: rgba(255,255,255,0.08);
+}
+
+.nav-links a.active {
+    color: #ffffff;
+    background: rgba(255,255,255,0.1);
+}
+
+.menu-toggle {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    width: 20px;
+    height: 2px;
+    background: #ffffff;
+    border-radius: 2px;
+}
+
+.menu-toggle:focus-visible,
+.nav-links a:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 3px;
+}
+
+/* PAGE CONTENT */
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 40px 0;
+}
+
+main.slide-in-from-left {
+    animation: slide-in-from-left 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+main.slide-in-from-right {
+    animation: slide-in-from-right 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+main.slide-out-to-left {
+    animation: slide-out-to-left 350ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+main.slide-out-to-right {
+    animation: slide-out-to-right 350ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+@keyframes slide-in-from-left {
+    from { opacity: 0; transform: translateX(-48px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slide-in-from-right {
+    from { opacity: 0; transform: translateX(48px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slide-out-to-left {
+    from { opacity: 1; transform: translateX(0); }
+    to { opacity: 0; transform: translateX(-48px); }
+}
+
+@keyframes slide-out-to-right {
+    from { opacity: 1; transform: translateX(0); }
+    to { opacity: 0; transform: translateX(48px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    main.slide-in-from-left,
+    main.slide-in-from-right,
+    main.slide-out-to-left,
+    main.slide-out-to-right {
+        animation: none;
+    }
+}
+
+h1 {
+    font-size: clamp(36px, 6vw, 65px);
+    margin-bottom: 25px;
+}
+
+h2 {
+    margin: 30px 0 14px;
+}
+
+h3 {
+    margin: 24px 0 12px;
+}
+
+h4 {
+    margin: 20px 0 12px;
+}
+
+.research-feature {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 36px;
+    align-items: center;
+    margin: 32px 0;
+}
+
+.research-feature h2 {
+    margin: 0 0 16px;
+}
+
+.research-chart {
+    max-width: 560px;
+    margin: 0;
+}
+
+.research-chart img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+}
+
+.research-chart figcaption {
+    margin-top: 8px;
+    color: #aaa8ba;
+    font-size: 14px;
+    text-align: left;
+}
+
+.sources-list {
+    margin: 28px 0;
+    padding: 0;
+    list-style: none;
+}
+
+.sources-list li {
+    margin-bottom: 24px;
+    padding: 22px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+}
+
+.sources-list a {
+    color: #ffffff;
+    font-size: 19px;
+    line-height: 1.6;
+}
+
+.sources-list p {
+    margin-top: 8px;
+}
+
+p {
+    color: #aaa8ba;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.graduation-list {
+    margin: 12px 0 28px;
+    padding: 0;
+    list-style: none;
+}
+
+.soccer-list li {
+    position: relative;
+    margin-bottom: 12px;
+    padding-left: 32px;
+    color: #aaa8ba;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.soccer-list {
+    margin: 12px 0 28px;
+    padding: 0;
+    list-style: none;
+}
+
+.soccer-list li::before {
+    position: absolute;
+    left: 0;
+    content: "⚽";
+    font-size: 16px;
+}
+
+.graduation-list li::before {
+    position: absolute;
+    left: 0;
+    content: "🎓";
+    font-size: 16px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    body {
+        background-attachment: scroll;
+    }
+
+    .navbar {
+        min-height: 70px;
+        padding: 0 18px;
+    }
+
+    .research-feature {
+        grid-template-columns: 1fr;
+    }
+}
